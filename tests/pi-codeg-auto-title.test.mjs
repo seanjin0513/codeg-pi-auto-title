@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { setImmediate } from "node:timers/promises";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import autoTitle from "../auto-session-title.ts";
+import autoTitle from "../pi-codeg-auto-title.ts";
 
 const answer = (text = "自动生成 Pi 会话标题", stopReason = "stop") => ({
 	stopReason, content: [{ type: "text", text }],
@@ -319,12 +319,12 @@ test("handles provider setup errors without an unhandled rejection in headless m
 
 test("loads the standalone package with the installed Pi extension loader", async () => {
 	const { default: manifest } = await import("../package.json", { with: { type: "json" } });
-	assert.equal(manifest.name, "codeg-pi-auto-title");
-	assert.deepEqual(manifest.pi.extensions, ["./auto-session-title.ts"]);
+	assert.equal(manifest.name, "pi-codeg-auto-title");
+	assert.deepEqual(manifest.pi.extensions, ["./pi-codeg-auto-title.ts"]);
 	const globalModules = execFileSync("npm", ["root", "-g"], { encoding: "utf8" }).trim();
 	const loaderPath = join(globalModules, "@earendil-works/pi-coding-agent/dist/core/extensions/loader.js");
 	const { loadExtensions } = await import(pathToFileURL(loaderPath));
-	const extensionPath = fileURLToPath(new URL("../auto-session-title.ts", import.meta.url));
+	const extensionPath = fileURLToPath(new URL("../pi-codeg-auto-title.ts", import.meta.url));
 	const loaded = await loadExtensions([extensionPath], fileURLToPath(new URL("..", import.meta.url)));
 	assert.deepEqual(loaded.errors, []);
 	assert.equal(loaded.extensions.length, 1);

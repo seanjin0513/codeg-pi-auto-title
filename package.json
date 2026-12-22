@@ -1,5 +1,5 @@
 {
-  "name": "codeg-pi-auto-title",
+  "name": "pi-codeg-auto-title",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,7 @@
   },
   "pi": {
     "extensions": [
-      "./auto-session-title.ts"
+      "./pi-codeg-auto-title.ts"
     ]
   },
   "engines": {

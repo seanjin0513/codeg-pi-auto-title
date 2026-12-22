@@ -1,4 +1,4 @@
-# codeg-pi-auto-title
+# pi-codeg-auto-title
 
 为 codeg 中的 Pi 会话自动生成简短的 AI 标题，并通过 ACP 同步到 codeg 会话列表。
 
@@ -22,18 +22,25 @@
 
 ## 安装与更新
 
-在本项目目录执行以下命令，将扩展复制到 Pi 全局扩展目录。同名文件会被覆盖。
+先克隆仓库并进入项目目录。
+
+```sh
+git clone https://github.com/seanjin0513/pi-codeg-auto-title.git
+cd pi-codeg-auto-title
+```
+
+再执行以下命令，将扩展复制到 Pi 全局扩展目录。同名文件会被覆盖。
 
 ```sh
 mkdir -p ~/.pi/agent/extensions
-cp -f auto-session-title.ts ~/.pi/agent/extensions/auto-session-title.ts
+cp -f pi-codeg-auto-title.ts ~/.pi/agent/extensions/pi-codeg-auto-title.ts
 ```
 
 安装后，新建 codeg 的 Pi 会话即可。安装前已打开的会话，需要重新打开或重新加载扩展后生效。
 
-如果之前已安装同名的自动标题扩展，上面的命令会直接更新已有文件。只保留一份自动命名扩展，避免重复调用模型。
+从旧版升级时，若全局目录中仍有本扩展原来的 `auto-session-title.ts`，安装新文件后移除该旧副本，再重新打开会话。只保留一份自动命名扩展，避免重复调用模型。
 
-扩展会对加载它的 Pi 会话生效。仅需在特定项目使用时，可将文件放到该项目的 `.pi/extensions/auto-session-title.ts`，并移除全局副本，避免重复加载。
+扩展会对加载它的 Pi 会话生效。仅需在特定项目使用时，可将文件放到该项目的 `.pi/extensions/pi-codeg-auto-title.ts`，并移除全局副本，避免重复加载。
 
 ## 行为与保护
 
@@ -68,10 +75,10 @@ cp -f auto-session-title.ts ~/.pi/agent/extensions/auto-session-title.ts
 ## 项目结构
 
 ```text
-codeg-pi-auto-title/
-├── auto-session-title.ts
+pi-codeg-auto-title/
+├── pi-codeg-auto-title.ts
 ├── tests/
-│   └── auto-session-title.test.mjs
+│   └── pi-codeg-auto-title.test.mjs
 ├── package.json
 ├── .gitignore
 └── README.md
@@ -96,5 +103,5 @@ npm test
 删除已安装的扩展，再重新打开会话。已有标题会保留。
 
 ```sh
-rm ~/.pi/agent/extensions/auto-session-title.ts
+rm ~/.pi/agent/extensions/pi-codeg-auto-title.ts
 ```
